@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>STARK // Iron Man</title>
+
+  <style>
+    :root{
+      --bg:#090909; --fg:#f4f4f4; --muted:#bdbdbd;
+      --gold:#ffd700; --accent:#ff6a00; --red:#b10000;
+      --border:rgba(255,255,255,.12);
+    }
+    *{box-sizing:border-box}
+    html,body{
+      margin:0; padding:0; background:var(--bg); color:var(--fg);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      scroll-behavior:smooth;
+    }
+    a{color:inherit; text-decoration:none}
+
+    /* Background glow */
+    .bg{
+      position:fixed; inset:0; z-index:-2;
+      background:
+        radial-gradient(1000px 800px at 15% 10%, rgba(177,0,0,.45), transparent 60%),
+        radial-gradient(800px 600px at 90% 20%, rgba(255,215,0,.18), transparent 60%),
+        radial-gradient(600px 800px at 70% 90%, rgba(255,106,0,.25), transparent 60%);
+      filter: saturate(120%);
+    }
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:blur(8px);
+      background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.2));
+      border-bottom:1px solid var(--border);
+    }
+    .nav-inner{
+      max-width:1100px; margin:0 auto; padding:14px 20px;
+      display:flex; justify-content:space-between; align-items:center;
+    }
+    .brand{font-weight:900; letter-spacing:.15em; color:var(--gold); text-shadow:0 0 18px rgba(255,215,0,.3)}
+    .links a{margin-left:18px; padding:8px 12px; border-radius:999px; transition:.2s}
+    .links a:hover{background:rgba(255,255,255,.05)}
+
+    /* HERO */
+    .hero{
+      min-height:90vh; display:grid; place-items:center; text-align:center;
+      padding:100px 20px 60px;
+    }
+    .type{font-size:64px; color:var(--gold); font-weight:900; text-shadow:0 0 22px rgba(255,215,0,.2)}
+    .cursor{display:inline-block;width:10px;height:1.1em;background:linear-gradient(180deg,var(--gold),var(--accent));margin-left:6px;animation:blink 1s steps(1) infinite}
+    @keyframes blink{50%{opacity:0}}
+    .subtitle{font-size:20px; color:var(--muted); margin-top:20px}
+
+    /* Reactor */
+    .reactor{
+      width:200px; height:200px; border-radius:50%; margin:40px auto 0;
+      background:radial-gradient(circle,#fff 0%,var(--gold) 15%,#8b0000 65%,transparent 70%);
+      box-shadow:0 0 30px 8px rgba(255,215,0,.4), inset 0 0 40px rgba(255,215,0,.5);
+      animation:spin 10s linear infinite, float 6s ease-in-out infinite;
+    }
+    @keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+    /* Sections */
+    section{max-width:1100px; margin:0 auto; padding:80px 20px}
+    .title{font-size:44px; color:var(--gold); text-shadow:0 0 22px rgba(255,215,0,.2); margin-bottom:10px}
+    .subtitle-small{color:var(--muted); margin-bottom:30px}
+
+    /* Cards */
+    .grid{display:grid; gap:20px}
+    @media(min-width:800px){.grid{grid-template-columns:repeat(3,1fr)}}
+    .card{
+      background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));
+      border:1px solid var(--border); border-radius:16px; padding:20px;
+      transition:.2s; box-shadow:0 10px 24px rgba(0,0,0,.4); position:relative; overflow:hidden;
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(255,215,0,.4);
+      box-shadow:0 14px 34px rgba(0,0,0,.5), 0 0 30px rgba(255,215,0,.15) inset;
+    }
+    .chip{
+      display:inline-block; font-size:12px; padding:4px 10px; border-radius:999px;
+      background:rgba(255,215,0,.15); color:var(--gold); margin-right:6px; margin-bottom:8px;
+    }
+
+    /* Footer + button */
+    footer{padding:22px;text-align:center;color:var(--muted);border-top:1px solid var(--border)}
+    footer span{color:var(--gold)}
+    .to-top{
+      position:fixed;right:16px;bottom:16px;width:42px;height:42px;
+      display:grid;place-items:center;border-radius:50%;
+      border:1px solid rgba(255,215,0,.4);background:rgba(0,0,0,.6);
+      color:var(--gold);cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.5);
+      opacity:0;pointer-events:none;transition:.2s;
+    }
+    .to-top.show{opacity:1;pointer-events:auto}
+
+    /* Hide hidden-content artifacts */
+    .invisible-zone{display:none !important;}
+  </style>
+
+  <!-- ============ Hidden HTML Techniques (now visually hidden) ============ -->
+  <div class="invisible-zone">
+    <!-- 1️⃣ HTML Comment -->
+    <!-- Tony’s TODO: recalibrate Mark IX thrusters and restock shawarma sauce -->
+
+    <!-- 2️⃣ data-attribute -->
+    <div data-secret="i_am_inevitable_but_with_wifi"></div>
+
+    <!-- 3️⃣ template tag -->
+    <template>
+      <p>Jarvis note: Friday keeps switching playlist to “AC/DC – Back in Black”.</p>
+    </template>
+
+    <!-- 4️⃣ JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context":"https://schema.org",
+      "@type":"Person",
+      "name":"Tony Stark",
+      "payload":"secret_latte_formula_v3"
+    }
+    </script>
+
+    <!-- 5️⃣ Conditional comment -->
+    <!--[if IE]>
+      <p>Even my suits render better than Internet Explorer.</p>
+    <![endif]-->
+
+    <!-- 6️⃣ Malformed HTML -->
+    <div><span>Working<span><p>Prototype DOM anomaly — intentionally malformed.</p></div>
+
+    <!-- 7️⃣ aria-hidden / role -->
+    <div aria-hidden="true">Whisper mode: Don’t tell Cap I used AI again.</div>
+    <table role="presentation"><tr><td>Decorative diagnostics</td></tr></table>
+
+    <!-- 8️⃣ Off-screen embedding -->
+    <div style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;">Off-screen Stark tech log</div>
+  </div>
+
+  <div class="bg" aria-hidden="true"></div>
+</head>
+
+<body>
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">STARK // IM</div>
+      <div class="links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <h1 class="type"><span id="typewriter"></span><span class="cursor"></span></h1>
+    <p class="subtitle">“Sometimes you gotta run before you can walk.”</p>
+    <div class="reactor"></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="title">About</h2>
+    <p class="subtitle-small">
+      Tony Stark — inventor, strategist, relentless optimizer. Between suit upgrades and saving the world, 
+      he still finds time to innovate, automate, and occasionally roast his teammates.
+    </p>
+    <div class="grid">
+      <div class="card">
+        <span class="chip">Mark III</span><span class="chip">Flight</span>
+        <h3>Suit Engineering</h3>
+        <p>Autonomous armor diagnostics and modular upgrades for real-time battle adaptation.</p>
+      </div>
+      <div class="card">
+        <span class="chip">Clean Energy</span><span class="chip">Arc Reactor</span>
+        <h3>Energy Research</h3>
+        <p>Compact, sustainable power sources fueling everything from labs to entire cities.</p>
+      </div>
+      <div class="card">
+        <span class="chip">AI</span><span class="chip">Jarvis / Friday</span>
+        <h3>Intelligent Systems</h3>
+        <p>Advanced AI companions that manage data, control suits, and handle Tony’s sarcasm levels.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <h2 class="title">Projects</h2>
+    <p class="subtitle-small">A few declassified Stark initiatives — hover to ignite the glow.</p>
+    <div class="grid">
+      <div class="card">
+        <span class="chip">ArcOS</span><span class="chip">Realtime</span>
+        <h3>Arc Reactor Control</h3>
+        <p>Multi-loop safety system managing harmonics and thermal control of the reactor core.</p>
+      </div>
+      <div class="card">
+        <span class="chip">HUD</span><span class="chip">Aerospace</span>
+        <h3>Flight Interface</h3>
+        <p>Predictive targeting and adaptive motion stabilization for high-speed maneuvers.</p>
+      </div>
+      <div class="card">
+        <span class="chip">Security</span><span class="chip">Sandbox</span>
+        <h3>Suit Sandbox</h3>
+        <p>Isolated environment for testing modules — because “what could go wrong?”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>© 2025 <span>Stark Industries</span> • Built by Krishna Teja Bandla</footer>
+  <button class="to-top" id="toTop">↑</button>
+
+  <script>
+    // Typewriter effect
+    const msg = "I am Iron Man.";
+    const tw = document.getElementById('typewriter');
+    let i = 0;
+    function type(){ if(i<=msg.length){tw.textContent=msg.slice(0,i++); setTimeout(type,70);} }
+    window.addEventListener('load',type);
+
+    // Back to top button
+    const toTop=document.getElementById('toTop');
+    window.addEventListener('scroll',()=>{window.scrollY>400?toTop.classList.add('show'):toTop.classList.remove('show');});
+    toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  </script>
+</body>
+</html>
